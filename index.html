@@ -11,14 +11,14 @@
   #tela { position: fixed; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; overflow: hidden; }
   #tela.cheia { cursor: none; }
   /* fundo: a mesma imagem desfocada, cobre as laterais que sobram em 16:9 */
-  .fundo { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; background: url(natal.png) center / cover; -webkit-filter: blur(30px); filter: blur(30px); }
+  .fundo { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; background: url(natal.png?v=2) center / cover; -webkit-filter: blur(30px); filter: blur(30px); }
   .arte { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
 <button id="tela" type="button" autofocus>
   <span class="fundo"></span>
-  <img class="arte" src="natal.png" alt="Nossa equipe é tão boa que até o Papai Noel pediu emprestada!">
+  <img class="arte" src="natal.png?v=2" alt="Nossa equipe é tão boa que até o Papai Noel pediu emprestada!">
 </button>
 <script>
 (function () {
