@@ -6,14 +6,36 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Feliz Natal | Wepando</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; cursor: none; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+  /* botao invisivel do tamanho da tela: OK do controle ou clique abre a tela cheia */
+  #tela { position: fixed; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; overflow: hidden; }
+  #tela.cheia { cursor: none; }
   /* fundo: a mesma imagem desfocada, cobre as laterais que sobram em 16:9 */
-  .fundo { position: fixed; inset: -5%; background: url(natal.png) center / cover; filter: blur(30px); }
-  .arte { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .fundo { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; background: url(natal.png) center / cover; -webkit-filter: blur(30px); filter: blur(30px); }
+  .arte { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
-<div class="fundo"></div>
-<img class="arte" src="natal.png" alt="Nossa equipe é tão boa que até o Papai Noel pediu emprestada!">
+<button id="tela" type="button" autofocus>
+  <span class="fundo"></span>
+  <img class="arte" src="natal.png" alt="Nossa equipe é tão boa que até o Papai Noel pediu emprestada!">
+</button>
+<script>
+(function () {
+  var b = document.getElementById('tela'), d = document, h = d.documentElement;
+  function atual() { return d.fullscreenElement || d.webkitFullscreenElement; }
+  function abrir() {
+    var f = h.requestFullscreen || h.webkitRequestFullscreen || h.webkitRequestFullScreen;
+    if (atual() || !f) return;
+    var p = f.call(h);
+    if (p && p['catch']) p['catch'](function () {});
+  }
+  function mudou() { b.className = atual() ? 'cheia' : ''; }
+  b.onclick = abrir;
+  d.addEventListener('fullscreenchange', mudou);
+  d.addEventListener('webkitfullscreenchange', mudou);
+  b.focus();
+})();
+</script>
 </body>
 </html>
